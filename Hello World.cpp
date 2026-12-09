@@ -2,14 +2,24 @@
 
 int main()
 {
-	double r, area;
-	std::cout << "输入半径\n";
-	std::cin >> r;
+	double num1, num2;
+	std::cout << "输入第一个数字\n";
+	std::cin >> num1;
+	std::cout << "输入第二个数字\n";
+	std::cin >> num2;
+
+	if (num1 > num2 ){
+		std::cout << num1 << "更大" << std::endl;
+	}
+	else if (num2 > num1) {
+		std::cout << num2 << "更大" << std::endl;
+	}
+	else {
+		std::cout << "两个数字相等" << std::endl;
+	}
+
 	
-
-	area = 3.14 * r * r;
-
-	std::cout << "圆的面积为: " << area << std::endl;
+	return 0;
 
 
     
