@@ -2,26 +2,40 @@
 
 int main()
 {
-	int n, i=37, sum=1;
-	A: std::cout << "请输入一个整数: ";
-	std::cin >> n;
+	double n, sum=0;
+	int i = 0;	
 	
-	while (i < n) {
-		std::cout << "猜大了" <<  std::endl;
-		sum++;
-		goto A;
-	}
 	
-	while (i > n) {
-		std::cout << "猜小了" << std::endl;
-		sum++;
-		goto A;
+	while (true) {
+		std::cout << "请输入成绩: ";
+		std::cin >> n;
+		if (n == -1)
+		{
+			break;
+		}
+		else if(n < 0 || n > 100)
+		{
+			std::cout << "输入错误，请重新输入成绩:\n";
+			continue;
+		}
+			
+			sum = sum + n;
+			i++;
+					
 	}
 
-	while (i == n) {
-		std::cout << "恭喜你猜对了," << "你总共猜了" << sum << "次" << std::endl;
-		break;
+	if (i == 0)
+	{
+		std::cout << "没有输入成绩，无法计算平均值" << std::endl;
+		
 	}
+
+	else 
+	{
+		std::cout <<"一共输入了" << i <<"个成绩，平均成绩为: " << sum / i << "，总分为" << sum << std::endl;
+		
+	}
+
 	return 0;
 }
 
