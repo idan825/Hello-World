@@ -2,15 +2,26 @@
 
 int main()
 {
-	int i, sum = 0;
-
-	for (i = 1; i <= 50; i++)
-	{
-		sum = sum + i;	
+	int n, i=37, sum=1;
+	A: std::cout << "请输入一个整数: ";
+	std::cin >> n;
+	
+	while (i < n) {
+		std::cout << "猜大了" <<  std::endl;
+		sum++;
+		goto A;
+	}
+	
+	while (i > n) {
+		std::cout << "猜小了" << std::endl;
+		sum++;
+		goto A;
 	}
 
-	std::cout << "1到50的和为：" << sum << std::endl;	
-    
+	while (i == n) {
+		std::cout << "恭喜你猜对了," << "你总共猜了" << sum << "次" << std::endl;
+		break;
+	}
 	return 0;
 }
 
