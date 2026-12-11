@@ -1,12 +1,12 @@
 ﻿#include <iostream>
 
 
-int isleapyear(int a)
+bool isleapyear(int a)
 {
 	if (a % 4 == 0 && (a % 100 != 0 || a % 400 == 0))
-		return 1;
+		return true;
 	else
-		return 0;
+		return false;
 }
 	
 
