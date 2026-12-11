@@ -1,40 +1,32 @@
 ﻿#include <iostream>
 
+
+double maxofthree(double a, double b, double c)
+{
+	double max = a;
+	if (b > max)
+		max = b;
+	if (c > max)
+		max = c;
+	return max;
+}
+
+void printmaxofthree(double a, double b, double c)
+{
+	double max = maxofthree(a, b, c);
+	std::cout << "The maximum of " << a << ", " << b << " and " << c << " is: " << max << std::endl;
+}
+
 int main()
 {
-	double n, sum=0;
-	int i = 0;	
-	
-	
-	while (true) {
-		std::cout << "请输入成绩: ";
-		std::cin >> n;
-		if (n == -1)
-		{
-			break;
-		}
-		else if(n < 0 || n > 100)
-		{
-			std::cout << "输入错误，请重新输入成绩:\n";
-			continue;
-		}
-			
-			sum = sum + n;
-			i++;
-					
-	}
-
-	if (i == 0)
-	{
-		std::cout << "没有输入成绩，无法计算平均值" << std::endl;
-		
-	}
-
-	else 
-	{
-		std::cout <<"一共输入了" << i <<"个成绩，平均成绩为: " << sum / i << "，总分为" << sum << std::endl;
-		
-	}
+	double a, b, c;
+	std::cout << "Enter num1: ";
+	std::cin >> a;
+	std::cout << "Enter num2: ";
+	std::cin >> b;
+	std::cout << "Enter num3: ";
+	std::cin >> c;
+	printmaxofthree(a, b, c);
 
 	return 0;
 }
