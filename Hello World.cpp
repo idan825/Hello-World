@@ -1,32 +1,25 @@
 ﻿#include <iostream>
 
 
-double maxofthree(double a, double b, double c)
+int isleapyear(int a)
 {
-	double max = a;
-	if (b > max)
-		max = b;
-	if (c > max)
-		max = c;
-	return max;
+	if (a % 4 == 0 && (a % 100 != 0 || a % 400 == 0))
+		return 1;
+	else
+		return 0;
 }
-
-void printmaxofthree(double a, double b, double c)
-{
-	double max = maxofthree(a, b, c);
-	std::cout << "The maximum of " << a << ", " << b << " and " << c << " is: " << max << std::endl;
-}
+	
 
 int main()
 {
-	double a, b, c;
-	std::cout << "Enter num1: ";
+	int a;
+	std::cout << "Enter year: ";
 	std::cin >> a;
-	std::cout << "Enter num2: ";
-	std::cin >> b;
-	std::cout << "Enter num3: ";
-	std::cin >> c;
-	printmaxofthree(a, b, c);
+	
+	if (isleapyear(a))
+		std::cout << a << " is a leap year." << std::endl;
+	else
+		std::cout << a << " is not a leap year." << std::endl;
 
 	return 0;
 }
