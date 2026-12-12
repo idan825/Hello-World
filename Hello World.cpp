@@ -1,36 +1,52 @@
 ﻿#include <iostream>
 
-
-void swap(int& a, int& b)
+bool isprime(int n)
 {
-	int temp = a;
-	a = b;
-	b = temp;
+	if (n <= 1)
+	{
+		
+		return false;
+	}
+	if (n <= 3)
+	{
+		std::cout << n << " is a prime number." << std::endl;
+		return true;
+	}
+	if (n % 2 == 0 || n % 3 == 0)
+	{
+		return false;
+	}
+	for (int i = 5; i * i <= n; i += 6)
+	{
+		if (n % i == 0 || n % (i + 2) == 0)
+		{
+			return false;
+		}
+	}
+	std::cout << n << " is a prime number." << std::endl;
+	return true;
 }
 
-void sortthree(int& a, int& b, int& c)
+void countprime(int n)
 {
-	if (a > b)
-		swap(a, b);
-	if (a > c)
-		swap(a, c);
-	if (b > c)
-		swap(b, c);
+	int count = 0;
+	for (int i = 2; i <= n; i++)
+	{
+		if (isprime(i))
+		{
+			count++;
+		}
+	}
+	std::cout << "There are " << count << " prime numbers between 1 and " << n << "." << std::endl;
 }
+
 	
-
 int main()
 {
-	int i, j, k;
-	std::cout << "Enter num1:";
-	std::cin >> i;
-	std::cout << "Enter num2:";
-	std::cin >> j;
-	std::cout << "Enter num3:";
-	std::cin >> k;
-
-	sortthree(i, j, k);
-	std::cout << "After sorting: " << i << " " << j << " " << k << std::endl;	
+	int n;
+	std::cout << "Enter a number: ";
+	std::cin >> n;
+	countprime(n);
 
 	return 0;
 }
