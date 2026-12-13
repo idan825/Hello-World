@@ -1,56 +1,34 @@
 ﻿#include <iostream>
 
-bool isprime(int n)
-{
-	if (n <= 1)
-	{
-		
-		return false;
-	}
-	if (n <= 3)
-	{
-		std::cout << n << " is a prime number." << std::endl;
-		return true;
-	}
-	if (n % 2 == 0 || n % 3 == 0)
-	{
-		return false;
-	}
-	for (int i = 5; i * i <= n; i += 6)
-	{
-		if (n % i == 0 || n % (i + 2) == 0)
-		{
-			return false;
-		}
-	}
-	std::cout << n << " is a prime number." << std::endl;
-	return true;
-}
+int main(){
 
-void countprime(int n)
-{
-	int count = 0;
-	for (int i = 2; i <= n; i++)
-	{
-		if (isprime(i))
-		{
-			count++;
+	double num[10];
+	double max = 0, min = 0;
+	for (int i = 0; i < 10; i++) {
+		std::cout << "请输入第" << i + 1 << "个数字: ";
+		std::cin >> num[i];
+		if (num[i] > max) {
+			max = num[i];
+		}
+		if (num[i] < min || i == 0) {
+			min = num[i];
 		}
 	}
-	std::cout << "There are " << count << " prime numbers between 1 and " << n << "." << std::endl;
-}
+	std::cout << "这10个数字中的最大值是: " << max << std::endl;
+	std::cout << "这10个数字中的最小值是: " << min << std::endl;
+
+	for (int i = 0; i < 10; i++) {
+		if (num[i] == max) {
+			std::cout << "最大值是第" << i + 1 << "个数" << std::endl;
+		}
+		if (num[i] == min) {
+			std::cout << "最小值是第" << i + 1 << "个数" << std::endl;
+		}
+	}
 
 	
-int main()
-{
-	int n;
-	std::cout << "Enter a number: ";
-	std::cin >> n;
-	countprime(n);
 
-	return 0;
 }
-
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
 // 调试程序: F5 或调试 >“开始调试”菜单
 
