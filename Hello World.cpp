@@ -1,25 +1,32 @@
 ﻿#include <iostream>
 
-void swap(int* a, int* b) {
-	int temp = *a;
-	*a = *b;
-	*b = temp;
-}
-
 int main() {
 
-	int x, y;
-	int* p = &x;	
-	int* q = &y;
+	int num[5];
+	int* p = num;
+	int sum = 0, max = 0;
+	
 
-	std::cout << "请输入第一个整数: ";
-	std::cin >> x;
-	std::cout << "请输入第二个整数: ";
-	std::cin >> y;
+	std::cout << "请输入第一个成绩: ";
+	std::cin >> num[0];
+	std::cout << "请输入第二个成绩: ";
+	std::cin >> num[1];
+	std::cout << "请输入第三个成绩: ";	
+	std::cin >> num[2];	
+	std::cout << "请输入第四个成绩: ";	
+	std::cin >> num[3];	
+	std::cout << "请输入第五个成绩: ";
+	std::cin >> num[4];	
 
-	swap(p, q);
+	for (int i = 0; i < 5; i++) {
+		sum = sum + *(p + i);
+		if (*(p + i) > max || i == 0) {
+			max = *(p + i);
+		}
+	}
 
-	std::cout << "交换后的值为: " << x << " 和 " << y << std::endl;	
+	std::cout << "五个成绩的总和为: " << sum << std::endl;
+	std::cout << "五个成绩中的最高分为: " << max << std::endl;	
 
 	return 0;	
 }
