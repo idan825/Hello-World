@@ -1,49 +1,62 @@
 ﻿#include <iostream>
 #include <string>
 
-struct Player {
-	std::string name;
-	double hp;
-	double attack;
-};	
+enum class Grade {
+	A, B, C, D, F
 
-void takedamage(Player& target, double damage) {
-	target.hp -= damage;
-	if (target.hp < 0) {
-		target.hp = 0;
+};
+
+Grade Gradeof(double score) {
+	if (score >= 90) {
+		return Grade::A;
 	}
-	
+	else if (score >= 80) {
+		return Grade::B;
+	}
+	else if (score >= 70) {
+		return Grade::C;
+	}
+	else if (score >= 60) {
+		return Grade::D;
+	}
+	else {
+		return Grade::F;
+	}
+}
+
+void printGrade(Grade grade) {
+	switch (grade) {
+	case Grade::A:
+		std::cout << "A" << std::endl;
+		break;
+	case Grade::B:
+		std::cout << "B" << std::endl;
+		break;
+	case Grade::C:
+		std::cout << "C" << std::endl;
+		break;
+	case Grade::D:
+		std::cout << "D" << std::endl;
+		break;
+	case Grade::F:
+		std::cout << "F" << std::endl;
+		break;
+	default:
+		std::cout << "Invalid grade" << std::endl;
+		break;
+	}
 }
 
 int main() {
 	
-	Player list[2];
-	int i = 0, j = 1, temp = 0;
-	for (int i = 0; i < 2; i++) {
-		std::cout << "Enter player " << i + 1 << "'s name: ";
-		std::cin >> list[i].name;
-		std::cout << "Enter player " << i + 1 << "'s HP: ";
-		std::cin >> list[i].hp;
-		std::cout << "Enter player " << i + 1 << "'s attack: ";
-		std::cin >> list[i].attack;
-	}
+	double score;
+	std::cout << "Enter the score: ";
+	std::cin >> score;	
 
-	while (list[0].hp > 0 && list[1].hp > 0) {
-		takedamage(list[j], list[i].attack);
-		std::cout << list[i].name << " hits " << list[j].name
-			<< ", remaining HP: " << list[j].hp << std::endl;
-		// 交换 i、j，下一轮换人打
-		temp = i; i = j; j = temp;
-	}
+	Grade grade = Gradeof(score);
+	printGrade(grade);
 
-	if (list[0].hp == 0) {
-		std::cout << list[1].name << " wins!" << std::endl;
-	}
-	else {
-		std::cout << list[0].name << " wins!" << std::endl;
-	}
-
-	return 0;	
+	return 0;
 }
 	
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
