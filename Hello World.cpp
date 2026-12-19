@@ -1,27 +1,15 @@
 ﻿#include <iostream>
 
-void countnormal()
-{
-	int count = 0;
-	count++;
-	std::cout << "countnormal = " << count << std::endl;
-}
-
-void countstatic()
-{
-	static int count = 0;
-	count++;
-	std::cout << "countstatic = " << count << std::endl;
-}
-
 int main() {
     
-	countnormal();
-	countnormal();
-	countnormal();
-	countstatic();
-	countstatic();
-	countstatic();
+	const double PI = 3.14159;
+	double radius;
+	std::cout << "Enter the radius of the circle: ";
+	std::cin >> radius;
+	//PI = 3.14; const赋值不能修改
+	double area = PI * radius * radius;
+
+    std::cout << "Area of the circle: " << area << std::endl;
 
     return 0;
 }
