@@ -1,15 +1,33 @@
 ﻿#include <iostream>
 
-int main() {
-    
-	const double PI = 3.14159;
-	double radius;
-	std::cout << "Enter the radius of the circle: ";
-	std::cin >> radius;
-	//PI = 3.14; const赋值不能修改
-	double area = PI * radius * radius;
+struct Book {
+	std::string title;
+	double price;
+};
 
-    std::cout << "Area of the circle: " << area << std::endl;
+void printBook(const Book& book) {
+	std::cout << "Title: " << book.title << std::endl;
+	std::cout << "Price: $" << book.price << std::endl;
+}
+
+void discount(Book& book, double rate) {
+	book.price = book.price * rate;
+	if (book.price < 0) {
+		book.price = 0;
+	}
+}
+
+int main() {
+	Book book;
+	std::cout << "输入书名: ";
+	std::cin >> book.title;
+	std::cout << "输入价格: ";
+	std::cin >> book.price;
+
+	printBook(book);
+	discount(book, 0.8); // 打折到原价的80%
+	std::cout << "打折后: " << std::endl;
+	printBook(book);
 
     return 0;
 }
