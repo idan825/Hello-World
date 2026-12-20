@@ -24,18 +24,16 @@ public:
 	}
 
 	void withdraw(double amount) {
-		if (amount <= balance) {
-			balance -= amount;
-			std::cout << "成功取款: " << amount << "，余额: " << balance << std::endl;
+		if (amount <= 0) {
+			std::cout << "取款金额必须大于零。" << std::endl;
+			return;
 		}
 		if (amount > balance) {
 			std::cout << "余额不足，无法取款。" << std::endl;
 			return;
 		}
-		if (amount <= 0) {
-			std::cout << "取款金额必须大于零。" << std::endl;
-			return;
-		}
+		balance -= amount;
+		std::cout << "成功取款: " << amount << "，余额: " << balance << std::endl;
 	}
 
 	void print() {
