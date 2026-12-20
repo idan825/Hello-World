@@ -4,7 +4,7 @@
 class Bankaccount {
 private: 
 	std::string name;
-	double balance;
+	double balance = 0.0;
 public:
 	void setinfo(std::string n, double b) {
 		name = n;
