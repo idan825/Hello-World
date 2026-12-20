@@ -1,38 +1,56 @@
 ﻿#include <iostream>
 #include <string>
 
-class Rectangle {
+class Bankaccount {
 private: 
-	double width;
-	double height;
+	std::string name;
+	double balance;
 public:
-	void setsize(double w, double h) {
-		width = w;
-		height = h;
+	void setinfo(std::string n, double b) {
+		name = n;
+		balance = b;
+		std::cout << "成功开户，账户名: " << name << "，初始余额: " << balance << std::endl;
 	}
 
-	double area(double s) {
-		s = width * height;
-		return s;
+	void deposit(double amount) {
+		if (amount <= 0) {
+			std::cout << "存款金额必须大于零。" << std::endl;
+			return;
+		}
+		else {
+			balance += amount;
+			std::cout << "成功存款: " << amount << "，余额: " << balance << std::endl;
+		}
 	}
 
-	double perimeter(double p) {
-		p = 2 * (width + height);
-		return p;
+	void withdraw(double amount) {
+		if (amount <= balance) {
+			balance -= amount;
+			std::cout << "成功取款: " << amount << "，余额: " << balance << std::endl;
+		}
+		if (amount > balance) {
+			std::cout << "余额不足，无法取款。" << std::endl;
+			return;
+		}
+		if (amount <= 0) {
+			std::cout << "取款金额必须大于零。" << std::endl;
+			return;
+		}
+	}
+
+	void print() {
+		std::cout << "账户名: " << name << std::endl;
+		std::cout << "账户余额: " << balance << std::endl;
 	}
 };
 int main() {
-	
-	Rectangle rect1;
-	std::cout << "请输入矩形的宽度: ";
-	double w;
-	std::cin >> w;
-	std::cout << "请输入矩形的高度: ";
-	double h;
-	std::cin >> h;
-	rect1.setsize(w, h);
-	std::cout << "矩形的面积是: " << rect1.area(0) << std::endl;
-	std::cout << "矩形的周长是: " << rect1.perimeter(0) << std::endl;
+	Bankaccount account1;
+	account1.setinfo("Jack", 1000.0);
+	account1.deposit(500.0);
+	account1.withdraw(200.0);
+	account1.withdraw(2000.0);
+	account1.deposit(-50.0);
+	account1.print();
 	return 0;
 }
 	
