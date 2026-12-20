@@ -1,55 +1,38 @@
 ﻿#include <iostream>
+#include <string>
 
-int countabove(const int* scores, int n, int line) {
+class Rectangle {
+private: 
+	double width;
+	double height;
+public:
+	void setsize(double w, double h) {
+		width = w;
+		height = h;
+	}
 
-	int j = 0;
-	if (scores == nullptr) {
-		return -1;
+	double area(double s) {
+		s = width * height;
+		return s;
 	}
-	else {
-		for (int i = 0; i < n; i++) {
-			if (scores[i] > line) {
-				j++;
-			}
-		}
-		return j;
-	}
-	
-}
 
-void addall(int* scores, int n, int bonus) {
-	if (scores == nullptr) {
-		return;
+	double perimeter(double p) {
+		p = 2 * (width + height);
+		return p;
 	}
-	for (int i = 0; i < n; i++) {
-		scores[i] += bonus;
-		if (scores[i] > 100) {
-			scores[i] = 100;
-		}
-	}
-}//这里需要对成绩进行加分操作，所以不需要const修饰符
-
+};
 int main() {
 	
-	int scores[6];
-	for (int i = 0; i < 6; i++) {
-		std::cout << "请输入第" << i + 1 << "个学生的成绩：";
-		std::cin >> scores[i];
-	}
-
-	int count = countabove(scores, 6, 90);
-	if (count == -1) {
-		std::cout << "输入的成绩数组为空或长度不合法" << std::endl;
-	}
-	else {
-		std::cout << "高于90分的学生人数: " << count << std::endl;
-	}
-
-	addall(scores, 6, 5);
-	for (int i = 0; i < 6; i++) {
-		std::cout << "第" << i + 1 << "个学生的成绩: " << scores[i] << std::endl;
-	}
-		
+	Rectangle rect1;
+	std::cout << "请输入矩形的宽度: ";
+	double w;
+	std::cin >> w;
+	std::cout << "请输入矩形的高度: ";
+	double h;
+	std::cin >> h;
+	rect1.setsize(w, h);
+	std::cout << "矩形的面积是: " << rect1.area(0) << std::endl;
+	std::cout << "矩形的周长是: " << rect1.perimeter(0) << std::endl;
 	return 0;
 }
 	
