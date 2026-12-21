@@ -9,8 +9,8 @@ private:
 		return hp > 0;
 	}
 public:
-	Monster(std::string name, int hp) : name(name), hp(hp) {
-		if(hp <= 0) {
+	Monster(std::string name, int h) : name(name), hp(h) {
+		if(h <= 0) {
 		hp = 0;
 		}
 	}
@@ -25,13 +25,19 @@ public:
 
 	void takedamage(int damage) {
 		if (isAlive()) {
-			hp -= damage;
-			if (hp <= 0) {
-				hp = 0;
-				std::cout << "Monster " << name << " has been defeated!" << std::endl;
+			if (damage < 0) {
+				std::cout << "Damage cannot be negative!" << std::endl;
+				return;
 			}
 			else {
-				std::cout << "Monster " << name << " took " << damage << " damage, remaining HP: " << hp << std::endl;
+				hp -= damage;
+				if (hp <= 0) {
+					hp = 0;
+					std::cout << "Monster " << name << " has been defeated!" << std::endl;
+				}
+				else {
+					std::cout << "Monster " << name << " took " << damage << " damage, remaining HP: " << hp << std::endl;
+				}
 			}
 		}
 		else {
