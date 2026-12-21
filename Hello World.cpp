@@ -10,6 +10,7 @@ public:
 	Bankaccount(std::string n, double b): name(n), balance(b), flag(true) {
 		if (balance < 0) {
 			std::cout << "初始余额不能为负数，账户创建失败。" << std::endl;
+			balance = 0.0;	
 			flag = false;
 		}
 		else {
