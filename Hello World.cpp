@@ -1,124 +1,52 @@
 ﻿#include <iostream>
 #include <string>
+#include <cmath>
 
-enum class WithdrawResult {
-	Success,
-	InvalidAmount,      // 金额 <= 0
-	InsufficientFunds,  // 余额不足
-	AccountInvalid      // 账户本身不合法
-};
-
-enum class DepositResult {
-	Success,
-	InvalidAmount,      // 金额 <= 0
-	AccountInvalid      // 账户本身不合法
-};
-
-class Bankaccount {
+class Point {
 private:
-	std::string name;
-	double balance = 0.0;
-	bool flag;
+	double x;
+	double y;
+
 public:
-	Bankaccount(std::string n, double b) : name(n), balance(b), flag(true) {
-		if (balance < 0) {
-			std::cout << "初始余额不能为负数，账户创建失败。" << std::endl;
-			balance = 0.0;
-			flag = false;
-		}
-		else {
-			std::cout << "成功开户，账户名: " << name << "，初始余额: " << balance << std::endl;
-		}
+	Point(double x1, double y1) : x(x1), y(y1) {}
+
+	double getX() const {
+		return x;
 	}
 
-	DepositResult deposit(double amount) {
-		if (!flag) {
-			return DepositResult::AccountInvalid;
-		}
-		else if (amount <= 0) {
-			return DepositResult::InvalidAmount;
-		}
-		else {
-			balance += amount;
-			return DepositResult::Success;
-		}
+	double getY() const {
+		return y;
 	}
 
-	WithdrawResult withdraw(double amount) {
-		if (!flag) {
-			return WithdrawResult::AccountInvalid;
-		}
-		else if (amount <= 0) {
-			return WithdrawResult::InvalidAmount;
-		}
-		else if (amount > balance) {
-			return WithdrawResult::InsufficientFunds;
-		}
-		else {
-			balance -= amount;
-			return WithdrawResult::Success;
-		}
+	void setX(double x) {
+		this->x = x;
 	}
 
-	double getBalance() const {
-		return balance;
+	void setY(double y) {
+		this->y = y;
 	}
 
-	std::string getName() const {
-		return name;
+	void moveby(double dx, double dy) {
+		x += dx;
+		y += dy;
 	}
 
+	double distanceTo(const Point& other) const {
+		double dx = x - other.x;
+		double dy = y - other.y;
+		return std::sqrt(dx * dx + dy * dy);
+	}
 };
-
-void judgedeposit(DepositResult depositResult) {
-	switch (depositResult) {
-	case DepositResult::Success:
-		std::cout << "存款成功。" << std::endl;
-		break;
-	case DepositResult::InvalidAmount:
-		std::cout << "存款金额无效。" << std::endl;
-		break;
-	case DepositResult::AccountInvalid:
-		std::cout << "账户无效。" << std::endl;
-		break;
-	}
-}
-
-void judgewithdraw(WithdrawResult withdrawResult) {
-	switch (withdrawResult) {
-	case WithdrawResult::Success:
-		std::cout << "取款成功。" << std::endl;
-		break;
-	case WithdrawResult::InvalidAmount:
-		std::cout << "取款金额无效。" << std::endl;
-		break;
-	case WithdrawResult::InsufficientFunds:
-		std::cout << "余额不足，无法取款。" << std::endl;
-		break;
-	case WithdrawResult::AccountInvalid:
-		std::cout << "账户无效。" << std::endl;
-		break;
-	}
-}
 
 int main() {
-	Bankaccount account1("Jack", 100.0);
-	DepositResult depositResult = account1.deposit(50.0);
-	judgedeposit(depositResult);
-	std::cout << "当前余额: " << account1.getBalance() << std::endl;
-	WithdrawResult withdrawResult = account1.withdraw(200.0);
-	judgewithdraw(withdrawResult);
-	std::cout << "当前余额: " << account1.getBalance() << std::endl;
-	WithdrawResult withdrawResult2 = account1.withdraw(30.0);
-	judgewithdraw(withdrawResult2);
-	std::cout << "当前余额: " << account1.getBalance() << std::endl;
-	DepositResult depositResult2 = account1.deposit(-10.0);
-	judgedeposit(depositResult2);
-	std::cout << "当前余额: " << account1.getBalance() << std::endl;
+	Point p1(0, 0);
+	Point p2(3, 4);
+	std::cout << "Distance between p1 and p2: " << p1.distanceTo(p2) << std::endl;
+	p1.moveby(1, 1);
+	std::cout << "New position of p1: (" << p1.getX() << ", " << p1.getY() << ")" << std::endl;	
+	std::cout << "Distance between p1 and p2 after moving p1: " << p1.distanceTo(p2) << std::endl;
 
-	return 0;
 }
-
 
 
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
