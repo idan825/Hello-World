@@ -3,14 +3,14 @@
 
 class Circle {
 private:
-       int radius;
+       double radius;
 
 public:
-	Circle(int r) : radius(r) {
+	Circle(double r) : radius(1) {
 		setradius(r);
 	}
 
-	bool setradius(int r) {
+	bool setradius(double r) {
 		if (r > 0) {
 			radius = r;
 			return true;
