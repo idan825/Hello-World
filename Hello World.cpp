@@ -1,72 +1,55 @@
 ﻿#include <iostream>
 #include <string>
 
-class Monster {
-private: 
-	std::string name;
-	int hp;
-	bool isAlive() {
-		return hp > 0;
-	}
+class Circle {
+private:
+       int radius;
+
 public:
-	Monster(std::string name, int h) : name(name), hp(h) {
-		if(h <= 0) {
-		hp = 0;
-		}
+	Circle(int r) : radius(r) {
+		setradius(r);
 	}
-	void display() {
-		if (isAlive()) {
-			std::cout << "Monster Name: " << name << ", HP: " << hp << std::endl;
+
+	bool setradius(int r) {
+		if (r > 0) {
+			radius = r;
+			return true;
 		}
 		else {
-			std::cout << "Monster Name: " << name << " is dead." << std::endl;
+			return false;
 		}
 	}
 
-	void takedamage(int damage) {
-		if (isAlive()) {
-			if (damage < 0) {
-				std::cout << "Damage cannot be negative!" << std::endl;
-				return;
-			}
-			else {
-				hp -= damage;
-				if (hp <= 0) {
-					hp = 0;
-					std::cout << "Monster " << name << " has been defeated!" << std::endl;
-				}
-				else {
-					std::cout << "Monster " << name << " took " << damage << " damage, remaining HP: " << hp << std::endl;
-				}
-			}
-		}
-		else {
-			std::cout << "Monster " << name << " is already dead!" << std::endl;
-		}
+	double getradius() const {
+		return radius;
 	}
 
-	~Monster() {
-		std::cout << "Monster " << name << " has been destroyed." << std::endl;
+	void area() const {
+		double area = 3.14 * radius * radius;
+		std::cout << "Area of the circle: " << area << std::endl;
 	}
 
 };
 
 int main() {
-	Monster monster1("Goblin", 100);
-	monster1.display();
-	monster1.takedamage(30);
-	monster1.takedamage(80);
-	monster1.takedamage(10);
-	{
-		Monster monster2("Troll", 150);
-		monster2.display();
-		monster2.takedamage(50);	
+    Circle c(2);
+    c.area();
+	if (c.setradius(-5)) {
+		std::cout << "Radius updated successfully." << std::endl;
+		c.area();
 	}
-	Monster monster3("Dragon", -200);
-	monster3.display();
-	monster3.takedamage(30);
-	monster3.takedamage(80); // Troll在还没有运行Dragon之前就消失，Dragon第二个消失，Goblin最后消失
-	return 0;
+	else {
+		std::cout << "Failed to update radius. Radius must be positive." << std::endl;
+	}
+	if (c.setradius(3)) {
+		std::cout << "Radius updated successfully." << std::endl;
+		c.area();
+	}
+	else {
+		std::cout << "Failed to update radius. Radius must be positive." << std::endl;
+	}
+
+    return 0;
 }
 
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
