@@ -68,50 +68,52 @@ public:
 		return name;
 	}
 
-	void judgedeposit(DepositResult depositResult) {
-		switch (depositResult) {
-		case DepositResult::Success:
-			std::cout << "存款成功。" << std::endl;
-			break;
-		case DepositResult::InvalidAmount:
-			std::cout << "存款金额无效。" << std::endl;
-			break;
-		case DepositResult::AccountInvalid:
-			std::cout << "账户无效。" << std::endl;
-			break;
-		}
-	}
-
-	void judgewithdraw(WithdrawResult withdrawResult) {
-		switch (withdrawResult) {
-		case WithdrawResult::Success:
-			std::cout << "取款成功。" << std::endl;
-			break;
-		case WithdrawResult::InvalidAmount:
-			std::cout << "取款金额无效。" << std::endl;
-			break;
-		case WithdrawResult::InsufficientFunds:
-			std::cout << "余额不足，无法取款。" << std::endl;
-			break;
-		case WithdrawResult::AccountInvalid:
-			std::cout << "账户无效。" << std::endl;
-			break;
-		}
-	}	
 };
+
+void judgedeposit(DepositResult depositResult) {
+	switch (depositResult) {
+	case DepositResult::Success:
+		std::cout << "存款成功。" << std::endl;
+		break;
+	case DepositResult::InvalidAmount:
+		std::cout << "存款金额无效。" << std::endl;
+		break;
+	case DepositResult::AccountInvalid:
+		std::cout << "账户无效。" << std::endl;
+		break;
+	}
+}
+
+void judgewithdraw(WithdrawResult withdrawResult) {
+	switch (withdrawResult) {
+	case WithdrawResult::Success:
+		std::cout << "取款成功。" << std::endl;
+		break;
+	case WithdrawResult::InvalidAmount:
+		std::cout << "取款金额无效。" << std::endl;
+		break;
+	case WithdrawResult::InsufficientFunds:
+		std::cout << "余额不足，无法取款。" << std::endl;
+		break;
+	case WithdrawResult::AccountInvalid:
+		std::cout << "账户无效。" << std::endl;
+		break;
+	}
+}
+
 int main() {
 	Bankaccount account1("Jack", 100.0);
 	DepositResult depositResult = account1.deposit(50.0);
-	account1.judgedeposit(depositResult);
+	judgedeposit(depositResult);
 	std::cout << "当前余额: " << account1.getBalance() << std::endl;
 	WithdrawResult withdrawResult = account1.withdraw(200.0);
-	account1.judgewithdraw(withdrawResult);
+	judgewithdraw(withdrawResult);
 	std::cout << "当前余额: " << account1.getBalance() << std::endl;
 	WithdrawResult withdrawResult2 = account1.withdraw(30.0);
-	account1.judgewithdraw(withdrawResult2);
+	judgewithdraw(withdrawResult2);
 	std::cout << "当前余额: " << account1.getBalance() << std::endl;
 	DepositResult depositResult2 = account1.deposit(-10.0);
-	account1.judgedeposit(depositResult2);
+	judgedeposit(depositResult2);
 	std::cout << "当前余额: " << account1.getBalance() << std::endl;
 
 	return 0;
