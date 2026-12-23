@@ -2,37 +2,72 @@
 #include <string>
 #include <cmath>
 
-class Animal {
+class Bankaccount {
 private:
-	std::string name;
+	std::string owner;
+	double balance;
 
 public:
-	Animal(const std::string& animalName) : name(animalName) {}
-
-	const std::string& getname() const {
-		return name;
+	Bankaccount(const std::string& n, double b) : owner(n), balance(b) {
+		if (b < 0) {
+			std::cout << "Initial balance cannot be negative. Setting balance to 0." << std::endl;
+			balance = 0;
+		}
 	}
 
-	void eat() {
-		std::cout << name << " is eating." << std::endl;
+	const std::string& getOwner() const {
+		return owner;
 	}
+
+	double getBalance() const {
+		return balance;
+	}
+
+	void deposit(double amount) {
+		if (amount > 0) {
+			balance += amount;
+		}
+		else {
+			return;
+		}
+	}
+
+	void print() {
+		std::cout << "Name:" << getOwner() << ", Balance:" << getBalance() << std::endl;
+	}
+
 };
 
-class Dog : public Animal {
-public:
-	Dog(const std::string& dogName) : Animal(dogName) {}
+class SavingsAccount : public Bankaccount {
+private:
+	double interestRate;
 
-	void bark() {
-		std::cout << getname() << " barks: Woof!" << std::endl;
+public:
+	SavingsAccount(const std::string& n, double b, double i): Bankaccount (n, b), interestRate (i){}
+
+	void addInterest() {
+		if (interestRate > 0) {
+			deposit(getBalance() * interestRate);
+		}
+
+		else {
+			std::cout << "Wrong InterestRate input !" << std::endl;
+			return;
+		}
+		
 	}
+
+
 };
 
 int main() {
-	Dog dog("Buddy");
-	dog.eat();
-	dog.bark();
 
-	return 0;
+	SavingsAccount ac1("Jack", 10000, 0.03);
+	ac1.addInterest();
+	ac1.print();
+	ac1.addInterest();
+	ac1.print();
+		
 }
 
 
