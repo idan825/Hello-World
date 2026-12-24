@@ -2,72 +2,99 @@
 #include <string>
 #include <cmath>
 
-class Bankaccount {
+class Character {
 private:
-	std::string owner;
-	double balance;
+	std::string name;
+	double hp;
 
 public:
-	Bankaccount(const std::string& n, double b) : owner(n), balance(b) {
-		if (b < 0) {
-			std::cout << "Initial balance cannot be negative. Setting balance to 0." << std::endl;
-			balance = 0;
+	Character(std::string n, double HP) : name(n), hp(HP) {}
+	
+
+	std::string getname() {
+		return name;
+	}
+
+	double gethp() {
+		return hp;
+	}
+
+	bool isalive() {
+		if (hp > 0) {
+			return true;
 		}
-	}
 
-	const std::string& getOwner() const {
-		return owner;
-	}
-
-	double getBalance() const {
-		return balance;
-	}
-
-	void deposit(double amount) {
-		if (amount > 0) {
-			balance += amount;
-		}
 		else {
+			return false;
+		}
+
+	}
+
+	void takedamage(double dmg) {
+		if (dmg <= 0) {
 			return;
 		}
+		else if (dmg >= hp) {
+			hp = 0;
+		}
+		else if (dmg < hp) {
+			hp = hp - dmg;
+		}
 	}
+};
 
-	void print() {
-		std::cout << "Name:" << getOwner() << ", Balance:" << getBalance() << std::endl;
+class Player : public Character {
+private:
+	double attackp1;
+public:
+	Player (std::string n, double HP, double a1): Character(n, HP), attackp1(a1){}
+
+	void Playerattack(Character& target) {
+		target.takedamage(attackp1);
 	}
 
 };
 
-class SavingsAccount : public Bankaccount {
+class Monster : public Character {
 private:
-	double interestRate;
-
+	double attackp2;
 public:
-	SavingsAccount(const std::string& n, double b, double i): Bankaccount (n, b), interestRate (i){}
+	Monster(std::string n, double HP, double a2) : Character(n, HP), attackp2(a2) {}
 
-	void addInterest() {
-		if (interestRate > 0) {
-			deposit(getBalance() * interestRate);
-		}
-
-		else {
-			std::cout << "Wrong InterestRate input !" << std::endl;
-			return;
-		}
-		
+	void Monsterattack(Character& target) {
+		target.takedamage(attackp2);
 	}
 
-
 };
+
+
+
 
 int main() {
+	Player p1("Jack", 100, 18);
+	Monster p2("bla", 70, 12);
 
-	SavingsAccount ac1("Jack", 10000, 0.03);
-	ac1.addInterest();
-	ac1.print();
-	ac1.addInterest();
-	ac1.print();
-		
+	while (1) {
+		p1.Playerattack(p2);
+		std::cout << p1.getname() << " attack " << p2.getname() << ", Monster have " << p2.gethp() << "hp left" << std::endl;
+		if (p2.isalive()) {
+			p2.Monsterattack(p1);
+			std::cout << p2.getname() << " attack " << p1.getname() << ", Player have " << p1.gethp() << "hp left" << std::endl;
+		}
+		else {
+			std::cout << "Moster has been defeated." << std::endl;
+			break;
+		}
+		if (p1.isalive()) {
+			continue;
+		}
+		else {
+			std::cout << "Player has been defeated." << std::endl;
+			break;
+		}
+	}
+
+	
 }
 
 
