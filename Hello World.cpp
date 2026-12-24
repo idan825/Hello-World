@@ -8,7 +8,11 @@ private:
 	double hp;
 
 public:
-	Character(std::string n, double HP) : name(n), hp(HP) {}
+	Character(std::string n, double HP) : name(n), hp(HP) {
+		if (hp < 0) {
+			hp = 0; 
+	 }
+	}
 	
 
 	std::string getname() {
@@ -20,13 +24,7 @@ public:
 	}
 
 	bool isalive() {
-		if (hp > 0) {
-			return true;
-		}
-
-		else {
-			return false;
-		}
+		return hp > 0; 
 
 	}
 
@@ -47,7 +45,11 @@ class Player : public Character {
 private:
 	double attackp1;
 public:
-	Player (std::string n, double HP, double a1): Character(n, HP), attackp1(a1){}
+	Player (std::string n, double HP, double a1): Character(n, HP), attackp1(a1){
+		if (attackp1 < 0) {
+			attackp1 = 0;
+	}
+	}
 
 	void Playerattack(Character& target) {
 		target.takedamage(attackp1);
@@ -59,7 +61,11 @@ class Monster : public Character {
 private:
 	double attackp2;
 public:
-	Monster(std::string n, double HP, double a2) : Character(n, HP), attackp2(a2) {}
+	Monster(std::string n, double HP, double a2) : Character(n, HP), attackp2(a2) {
+		if (attackp2 < 0) {
+			attackp2 = 0;
+		}
+	}
 
 	void Monsterattack(Character& target) {
 		target.takedamage(attackp2);
