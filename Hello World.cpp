@@ -46,11 +46,14 @@ int main() {
     Rectangle r(5, 4);
     Triangle t(4, 6);
     Shape* shapes[3] = { &c, &r, &t };
+    double sum = 0;
 
     for (int i = 0; i < 3; i++) {
         std::cout << "Name: " << shapes[i]->name() << ", Area: " << shapes[i]->area() << std::endl;
+        sum += shapes[i]->area();
     }
 
+    std::cout << "Total area: " << sum << std::endl;
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
