@@ -7,6 +7,7 @@ private:
 public:
 	Animal(std::string n) : name(n){}
 	virtual std::string sound() const = 0;
+	virtual ~Animal() = default;
 };
 
 class Dog : public Animal {
