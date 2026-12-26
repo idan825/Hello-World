@@ -1,41 +1,64 @@
 ﻿#include <iostream>
 #include <string>
 
-class Animal {
+class Payment {
+public:
+	virtual std::string name() const = 0;
+	virtual double fee(double amount) const = 0;
+	virtual ~Payment() = default;
+};
+
+class Wechat : public Payment {
 private:
-	std::string name;
+	double rate = 0.001;
 public:
-	Animal(std::string n) : name(n){}
-	virtual std::string sound() const = 0;
-	virtual ~Animal() = default;
-};
+	std::string name() const override {
+		return "Wechat";
+	}
 
-class Dog : public Animal {
-public:
-	Dog(std::string n): Animal(n){}
-	std::string sound() const override {
-		return "汪汪";
+	double fee(double amount) const override {
+		return amount * rate;
 	}
 };
 
-class Cat : public Animal {
+class Alipay : public Payment {
+private:
+	double rate = 0.002;
 public:
-	Cat(std::string n) : Animal(n) {}
-	std::string sound() const override {
-		return "喵";
+	std::string name() const override {
+		return "Alipay";
+	}
+
+	double fee(double amount) const override{
+		return amount * rate;
 	}
 };
 
-void makesound(const Animal &a) {
-	std::cout << a.sound() << std::endl;
-}
+class Cash : public Payment {
+private:
+	double rate = 0;
+public:
+	std::string name() const override {
+		return "Cash";
+	}
+
+	double fee(double amount) const override {
+		return amount * rate;
+	}
+};
 
 int main() {
-	//Animal a;
-	Dog d1("gjz");
-	Cat c1("lb");
-	makesound(d1);
-	makesound(c1);
+	Wechat w;
+	Alipay a;
+	Cash c;
+	Payment* pay[3] = { &w, &a, &c };
+	double sum = 0;
+	for (int i = 0; i < 3; i++) {
+		std::cout << "支付方式为：" << pay[i]->name() << "，手续费为：" << pay[i]->fee(1000) << "元" << std::endl;
+		sum += pay[i]->fee(1000);
+	}
+
+	std::cout << "手续费一共：" << sum << "元" << std::endl;
 
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
