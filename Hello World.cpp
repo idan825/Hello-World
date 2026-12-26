@@ -4,8 +4,9 @@
 
 class Entity {
 public:
-	virtual std::string name() = 0;
+	virtual std::string name() const = 0;
 	virtual double length() const = 0;
+	virtual ~Entity() = default;
 };
 
 class Point : public Entity {
@@ -14,7 +15,7 @@ private:
 	double y;
 public:
 	Point(double x1, double y1): x(x1), y(y1) {}
-	std::string name() override {
+	std::string name() const override {
 		return "Point";
 	}
 	double length() const override {
@@ -28,7 +29,7 @@ private:
 	double y1, y2;
 public:
 	Line(double X1, double Y1, double X2, double Y2) : x1(X1), y1(Y1), x2(X2), y2(Y2) {}
-	std::string name() override {
+	std::string name() const override {
 		return "Line";
 	}
 	double length() const override {
@@ -41,7 +42,7 @@ private:
 	double r;
 public:
 	Circle(double R) : r(R) {}
-	std::string name() override {
+	std::string name() const override {
 		return "Circle";
 	}
 	double length() const override {
