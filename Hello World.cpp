@@ -1,66 +1,69 @@
 ﻿#include <iostream>
 #include <string>
+#include <cmath>
 
-class Payment {
+class Entity {
 public:
-	virtual std::string name() const = 0;
-	virtual double fee(double amount) const = 0;
-	virtual ~Payment() = default;
+	virtual std::string name() = 0;
+	virtual double length() const = 0;
 };
 
-class Wechat : public Payment {
+class Point : public Entity {
 private:
-	double rate = 0.002;
+	double x;
+	double y;
 public:
-	std::string name() const override {
-		return "Wechat";
+	Point(double x1, double y1): x(x1), y(y1) {}
+	std::string name() override {
+		return "Point";
 	}
-
-	double fee(double amount) const override {
-		return amount * rate;
-	}
-};
-
-class Alipay : public Payment {
-private:
-	double rate = 0.001;
-public:
-	std::string name() const override {
-		return "Alipay";
-	}
-
-	double fee(double amount) const override{
-		return amount * rate;
+	double length() const override {
+		return 0;
 	}
 };
 
-class Cash : public Payment {
+class Line : public Entity {
 private:
-	double rate = 0;
+	double x1, x2;
+	double y1, y2;
 public:
-	std::string name() const override {
-		return "Cash";
+	Line(double X1, double Y1, double X2, double Y2) : x1(X1), y1(Y1), x2(X2), y2(Y2) {}
+	std::string name() override {
+		return "Line";
 	}
+	double length() const override {
+		return std::sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+	}
+};
 
-	double fee(double amount) const override {
-		return amount * rate;
+class Circle : public Entity {
+private:
+	double r;
+public:
+	Circle(double R) : r(R) {}
+	std::string name() override {
+		return "Circle";
+	}
+	double length() const override {
+		return 2 * 3.14159 * r;
 	}
 };
 
 int main() {
-	Wechat w;
-	Alipay a;
-	Cash c;
-	Payment* pay[3] = { &w, &a, &c };
+	Point p(3, 5);
+	Line l(0, 0, 3, 4);
+	Circle c(1);
+	Entity* group[3] = { &p, &l, &c };
 	double sum = 0;
 	for (int i = 0; i < 3; i++) {
-		std::cout << "支付方式为：" << pay[i]->name() << "，手续费为：" << pay[i]->fee(1000) << "元" << std::endl;
-		sum += pay[i]->fee(1000);
+		std::cout << group[i]->name() << ", Length: " << group[i]->length() << std::endl;
+		sum += group[i]->length();
 	}
 
-	std::cout << "手续费一共：" << sum << "元" << std::endl;
-
+	std::cout << "Total length: " << sum << std::endl;
 }
+
+
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
 // 调试程序: F5 或调试 >“开始调试”菜单
 
