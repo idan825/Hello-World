@@ -10,7 +10,7 @@ public:
 
 class Wechat : public Payment {
 private:
-	double rate = 0.001;
+	double rate = 0.002;
 public:
 	std::string name() const override {
 		return "Wechat";
@@ -23,7 +23,7 @@ public:
 
 class Alipay : public Payment {
 private:
-	double rate = 0.002;
+	double rate = 0.001;
 public:
 	std::string name() const override {
 		return "Alipay";
