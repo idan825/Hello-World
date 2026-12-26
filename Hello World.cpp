@@ -9,10 +9,12 @@ public:
 };
 
 class Car : public Vehicle {
+public:
 	void start() const override { std::cout << "Car starts with a key" << std::endl; };
 };
 
 class Bike : public Vehicle {
+public:
 	void start() const override { std::cout << "Bike starts with a pedals" << std::endl; };
 };
 
