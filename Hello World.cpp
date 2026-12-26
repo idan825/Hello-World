@@ -1,33 +1,57 @@
 ﻿#include <iostream>
 #include <string>
-#include <cmath>
 
-class Vehicle {
+class Shape {
 public:
-	virtual void start() const { std::cout << "Vehicle starts" << std::endl; };
-
+    virtual std::string name() const { return "Shape"; }
+    virtual double area() const { return 0; }
+    virtual ~Shape() = default;
 };
 
-class Car : public Vehicle {
+class Circle : public Shape {
+private:
+    double radius;
 public:
-	void start() const override { std::cout << "Car starts with a key" << std::endl; };
+    Circle(double r) : radius(r) {}
+    std::string name() const override { return "Circle"; }
+    double area() const override { return 3.14159 * radius * radius; }
 };
 
-class Bike : public Vehicle {
+class Rectangle : public Shape {
+private:
+    double width;
+    double height;
 public:
-	void start() const override { std::cout << "Bike starts with a pedals" << std::endl; };
+    Rectangle(double w, double h) : width(w), height(h) {}
+    std::string name() const override { return "Rectangle"; }
+    double area() const override { return width * height; }
 };
 
-void startVehicle(const Vehicle& v) {
-	v.start();
+class Triangle : public Shape {
+private:
+    double length;
+    double height;
+public:
+    Triangle(double l, double h) : length(l), height(h) {}
+    std::string name() const override { return "Triangle"; }
+    double area() const override { return length * height / 2; }
+};
+
+void printArea(const Shape& s) {
+    std::cout << s.name() << " area = " << s.area() << '\n';
 }
 
 int main() {
-	Car c1;
-	Bike b1;
-	startVehicle(c1);
-	startVehicle(b1);
+    Circle c(3);
+    Rectangle r(5, 4);
+    Triangle t(4, 6);
+    Shape* shapes[3] = { &c, &r, &t };
 
+    for (int i = 0; i < 3; i++) {
+        std::cout << "Name: " << shapes[i]->name() << ", Area: " << shapes[i]->area() << std::endl;
+    }
+
+    return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
 // 调试程序: F5 或调试 >“开始调试”菜单
