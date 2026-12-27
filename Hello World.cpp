@@ -1,57 +1,54 @@
 ﻿#include <iostream>
+#include <cmath>
 
-class Fraction {
+class Vector2D {
 private:
-	int num;
-	int den;
+    double x;
+    double y;
+
 public:
-	Fraction(int n, int d) : num(n), den(d) {
-		if (den == 0) {
-			den = 1;
-			std::cout << "分母不能为0，已置1。" << std::endl;
-		}
-	}
+    Vector2D(double x_, double y_) : x(x_), y(y_) {}
 
-	int getnum() const { return num; }
-	int getden() const { return den; }
+    double getX() const { return x; }
+    double getY() const { return y; }
+       
+    Vector2D operator+(const Vector2D& other) const {
+        return Vector2D(x + other.x, y + other.y);
+    }
+      
+    Vector2D operator*(double scale) const {
+        return Vector2D(x * scale, y * scale);
+    }
 
-	Fraction operator+ (const Fraction& other) const {
-		return Fraction(num * other.den + den * other.num, den * other.den);
-	}
-
-	bool operator==(const Fraction& other) const{
-		return num * other.den == den * other.num;
-	}
+    double length() const {
+        return std::sqrt(x * x + y * y);
+    }
 };
 
-std::ostream& operator<<(std::ostream& out, const Fraction& f) {
-	out <<  f.getnum() << "/" << f.getden() ;
-	return out;
+std::ostream& operator<<(std::ostream& out, const Vector2D& p) {
+    out << "(" << p.getX() << ", " << p.getY() << ")";
+    return out;
 }
 
-int main() {
-	Fraction f1(1, 2);
-	Fraction f2(1, 3);
-	Fraction f3 = f1 + f2;
-	Fraction f4(2, 4);
-	std::cout << "f1 = " << f1 << std::endl;
-	std::cout << "f2 = " << f2 << std::endl;
-	std::cout << "f1 + f2 = " << f3 << std::endl;
-		
-	if (f4 == f1) {
-		std::cout << "f4 == f1" << std::endl;
-	}
-	else {
-		std::cout << "f4 != f1" << std::endl;
-	}
+Vector2D operator*(double scale, const Vector2D& v) {
+    return v * scale;
+}//2 * v 左边是 double，不是 Vector2D 对象，成员函数管不了，所以写类外自由函数。
 
-	if (f2 == f1) {
-		std::cout << "f2 == f1" << std::endl;
-	}
-	else {
-		std::cout << "f2 != f1" << std::endl;
-	}
-	return 0;
+int main() {
+    Vector2D v1(1, 2);
+    Vector2D v2(2, 2);
+    Vector2D v3 = v1 + v2;
+    Vector2D v4 = 2 * v3;
+    Vector2D v5 = v3 * 2;
+
+    std::cout << "v1 = " << v1 << std::endl;
+    std::cout << "v2 = " << v2 << std::endl;
+    std::cout << "v1 + v2 = " << v3 << std::endl;
+    std::cout << "v4 = " << v4 << std::endl;
+    std::cout << "v5 = " << v5 << std::endl;
+    std::cout << "Length of v3 = " << v3.length() << std::endl;
+    
+    return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
 // 调试程序: F5 或调试 >“开始调试”菜单
