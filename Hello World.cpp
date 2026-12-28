@@ -3,19 +3,36 @@
 #include <string>
 
 int main() {
-    std::vector<std::string> names;          
-    names.push_back("Jack");
-    names.push_back("Jessica");
-    names.push_back("Billy");
-
-    std::cout << "人数: " << names.size() << std::endl;
-        
-
-    for (std::string s : names) {       
-        std::cout << s << " ";
-        
+    std::vector<double> scores;
+    int i = 1;
+    while (true) {
+        double a;
+        std::cout << "请输入第 " << i << " 个人的分数：" << std::endl;
+        std::cin >> a;
+        scores.push_back(a);
+        i++;
+        if (a == -1) {
+            break;
+        }
     }
-    std::cout << std::endl;
+    
+    
+    int num = scores.size();
+    double sum = 0;
+    for (int j = 0; j < i - 1; j++) {
+        sum += scores[j];
+    }
+    double average = sum / num;
+    std::cout << "均分为：" << average << std::endl;
+    int a = 0;
+    for (int j = 0; j < i - 1; j++) {
+        if (scores[j] > average) {
+            std::cout <<"第 "<< j+1 << " 个人的分数高于均分，分数为：" << scores[j] << std::endl;
+            a++;
+        }
+    }
+    std::cout << "高于平均分的一共：" << a << "人" << std::endl;
+    
     
     return 0;
 }
