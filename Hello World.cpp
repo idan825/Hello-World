@@ -2,39 +2,41 @@
 #include <vector>
 #include <string>
 
+struct Student
+{
+    std::string name;
+    int score;
+};
+
 int main() {
-    std::vector<double> scores;
-    int i = 1;
+    std::vector<Student> classlist;
+    std::string n;
+    int a;
     while (true) {
-        double a;
-        std::cout << "请输入第 " << i << " 个人的分数：" << std::endl;
-        std::cin >> a;
-        if (a == -1) {
+        std::cout << "请输入姓名：" << std::endl;
+        std::cin >> n;
+        if (n == "/end") {
             break;
         }
-        scores.push_back(a);
-        i++;
-       
+        std::cout << "请输入分数：" << std::endl;
+        std::cin >> a;
+        classlist.push_back({ n, a });
     }
-    
-    
-    int num = scores.size();
-    double sum = 0;
-    for (int j = 0; j < i - 1; j++) {
-        sum += scores[j];
-    }
-    double average = sum / num;
-    std::cout << "均分为：" << average << std::endl;
-    int a = 0;
-    for (int j = 0; j < i - 1; j++) {
-        if (scores[j] > average) {
-            std::cout <<"第 "<< j+1 << " 个人的分数高于均分，分数为：" << scores[j] << std::endl;
-            a++;
+
+    int max = 0;
+        
+    for (int i = 0; i < classlist.size(); i++) {
+        if (classlist[i].score > max) {
+            max = classlist[i].score;
         }
     }
-    std::cout << "高于平均分的一共：" << a << "人" << std::endl;
-    
-    
+
+    for (int i = 0; i < classlist.size(); i++) {
+        if (classlist[i].score == max) {
+            std::cout << "最高分姓名：" << classlist[i].name << "，分数为：" << classlist[i].score << std::endl;
+        }
+    }
+            
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
