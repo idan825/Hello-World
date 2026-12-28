@@ -9,11 +9,12 @@ int main() {
         double a;
         std::cout << "请输入第 " << i << " 个人的分数：" << std::endl;
         std::cin >> a;
-        scores.push_back(a);
-        i++;
         if (a == -1) {
             break;
         }
+        scores.push_back(a);
+        i++;
+       
     }
     
     
