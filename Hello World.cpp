@@ -24,8 +24,10 @@ int main() {
     }
 
     int max = 0;
+    int sum = 0;
         
     for (int i = 0; i < classlist.size(); i++) {
+        sum += classlist[i].score;
         if (classlist[i].score > max) {
             max = classlist[i].score;
         }
@@ -36,6 +38,8 @@ int main() {
             std::cout << "最高分姓名：" << classlist[i].name << "，分数为：" << classlist[i].score << std::endl;
         }
     }
+
+    std::cout << "均分为：" << double(sum) / classlist.size() << std::endl;
             
     return 0;
 }
