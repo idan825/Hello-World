@@ -1,46 +1,32 @@
-﻿#include <iostream>
+﻿#include <algorithm>
+#include <iostream>
 #include <vector>
-#include <string>
 
-struct Student
-{
-    std::string name;
-    int score;
-};
+void printNums(const std::vector<int>& nums) {
+    for (int num : nums) {
+        std::cout << num << ' ';
+    }
+    std::cout << '\n';
+}
 
 int main() {
-    std::vector<Student> classlist;
-    std::string n;
-    int a;
-    while (true) {
-        std::cout << "请输入姓名：" << std::endl;
-        std::cin >> n;
-        if (n == "/end") {
-            break;
-        }
-        std::cout << "请输入分数：" << std::endl;
-        std::cin >> a;
-        classlist.push_back({ n, a });
-    }
+    std::vector<int> nums = { 5, 1, 4 };
 
-    int max = 0;
-    int sum = 0;
-        
-    for (int i = 0; i < classlist.size(); i++) {
-        sum += classlist[i].score;
-        if (classlist[i].score > max) {
-            max = classlist[i].score;
-        }
-    }
+    std::cout << "原来：";
+    printNums(nums);
 
-    for (int i = 0; i < classlist.size(); i++) {
-        if (classlist[i].score == max) {
-            std::cout << "最高分姓名：" << classlist[i].name << "，分数为：" << classlist[i].score << std::endl;
-        }
-    }
+    nums.insert(nums.begin() + 2, 3);
+    std::cout << "插入 3 后：";
+    printNums(nums);
 
-    std::cout << "均分为：" << double(sum) / classlist.size() << std::endl;
-            
+    nums.erase(nums.begin());
+    std::cout << "删掉下标 0 后：";
+    printNums(nums);
+
+    std::sort(nums.begin(), nums.end());
+    std::cout << "从小到大排序后：";
+    printNums(nums);
+
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
