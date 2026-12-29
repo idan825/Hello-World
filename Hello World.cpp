@@ -45,7 +45,7 @@ int main() {
         for (int j = 0; j < i - 3; j++) {
             sum += scores[j];
         }
-        double average = sum / num;
+        double average = sum / num - 2;
         std::cout << "均分为：" << average << std::endl;
         
     }
