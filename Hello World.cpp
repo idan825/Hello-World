@@ -3,52 +3,69 @@
 #include <vector>
 
 
-void printScores(const std::vector<double>& scores) {
-    for (double score : scores) {
-        std::cout << score << ' ';
+void printTasks(const std::vector<std::string>& tasks) {
+    int i = 1;
+    for (std::string task : tasks) {
+        std::cout << i << ". " << task << ' ';
+        i++;
     }
     std::cout << '\n';
 }
 
 int main() {
-    std::vector<double> scores;
-    int i = 1;
+    std::vector<std::string> tasks = { "Excercise", "PCgames", "Reading"};
+    
     while (true) {
-        double a;
-        std::cout << "请输入第 " << i << " 个人的分数：" << std::endl;
+        printTasks(tasks);
+        int a;
+        std::cout << "请输入指令：\n" << "1：在末尾添加一件事；2：输入插入位置和事项名，插入该位置；3：输入位置，删掉该位置事项；0：退出。" << std::endl;
         std::cin >> a;
-        if (a == -1) {
+        if (a == 0) {
             break;
         }
-        scores.push_back(a);
-        i++;
 
-    }
+        else if (a == 1) {
+            std::string b;
+            std::cout << "输入需要在末尾插入的事件：" << std::endl;
+            std::cin >> b;
+            tasks.insert(tasks.begin() + tasks.size(), b);
+        }
 
+        else if (a == 2) {
+            std::string b;
+            std::cout << "输入需要插入的事件：" << std::endl;
+            std::cin >> b;
+            int c;
+            std::cout << "输入需要插入的位置：" << std::endl;
+            std::cin >> c;
+            if (c > 0 && c < tasks.size() + 1) {
+                tasks.insert(tasks.begin() + c - 1, b);
+            }
+            else {
+                std::cout << "输入不合法。" << std::endl;
+                continue;
+            }
+        }
 
-    int num = scores.size();
-    if (num < 3) {
-        std::cout << "分数太少，无法去掉最高分和最低分。" << std::endl;
+        else if (a == 3) {
+            int b;
+            std::cout << "输入需要删除的事件的位置：" << std::endl;
+            std::cin >> b;
+            if (b > 0 && b < tasks.size() + 1) {
+                tasks.erase(tasks.begin() + b - 1);
+            }
+            else {
+                std::cout << "输入不合法。" << std::endl;
+                continue;
+            }
+        }
+
+        else {
+            std::cout << "请输入正确的指令！" << std::endl;
+            continue;
+        }
     }
     
-    else {
-        std::sort(scores.begin(), scores.end());
-        std::cout << "从小到大排序后：";
-        printScores(scores);
-
-        scores.erase(scores.begin() + num - 1);
-        scores.erase(scores.begin());
-        std::cout << "删掉最高和最低分后：";
-        printScores(scores);
-
-        double sum = 0;
-        for (int j = 0; j < i - 3; j++) {
-            sum += scores[j];
-        }
-        double average = sum / num - 2;
-        std::cout << "均分为：" << average << std::endl;
-        
-    }
 
 
     return 0;
