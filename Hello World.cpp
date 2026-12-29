@@ -38,8 +38,8 @@ int main() {
             int c;
             std::cout << "输入需要插入的位置：" << std::endl;
             std::cin >> c;
-            if (c > 0 && c < tasks.size() + 1) {
-                tasks.insert(tasks.begin() + c - 1, b);
+            if (c > 0 && c <= tasks.size() + 1) {
+                tasks.insert(tasks.begin() + (c - 1), b);
             }
             else {
                 std::cout << "输入不合法。" << std::endl;
