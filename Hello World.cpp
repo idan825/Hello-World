@@ -10,18 +10,23 @@ int main()
     while (true) {
         std::cout << "请输入姓名：" << std::endl;
         std::cin >> n;
+        if (n == "/end") {
+            break;
+        }
+
         if (scores.count(n) > 0)   
         {
             std::cout << n << " 已有旧成绩" << scores[n] << "，将被覆盖" << std::endl;
         }
-       
-        if (n == "/end") {
-            break;
-        }
+              
         std::cout << "请输入成绩：" << std::endl;
         std::cin >> s;
         scores[n] = s;
         
+    }
+    if (scores.size() == 0) {
+        std::cout << "暂无学生" << std::endl;
+        return 0;
     }
 
     std::string name;
