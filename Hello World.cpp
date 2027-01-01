@@ -3,41 +3,47 @@
 #include <algorithm>
 
 int main() {
-    std::vector<int> nums;
-		while (true) {
-			int num;
-			std::cout << "Enter a number (or 0 to stop): ";
-			std::cin >> num;
-			if (num == 0) {
-				break;
-			}
-			nums.push_back(num);
-		}   
+    std::vector<std::string> names;
+    std::vector<int> scores;
+    std::string n;
+    int a;
+    while (true) {
+        std::cout << "请输入姓名：" << std::endl;
+        std::cin >> n;
+	    if (n == "/end") {
+            break;
+        }
+        names.push_back(n);
+        std::cout << "请输入分数：" << std::endl;
+        std::cin >> a;
+		scores.push_back(a);
+    }
 
-		std::cout << "Enter target number: ";
-		int target;
-		std::cin >> target;
+	if (names.empty()) {
+		std::cout << "没有输入学生信息。" << std::endl;
+		return 0;
+	}
 
-		std::cout << "target count: " << std::count(nums.begin(), nums.end(), target) << std::endl;
+	auto max = std::max_element(scores.begin(), scores.end());
+	auto min = std::min_element(scores.begin(), scores.end());
+    std::cout << "max: " << *max
+        << " name: " << names[max - scores.begin()] << std::endl;
+    std::cout << "min: " << *min
+        << " name: " << names[min - scores.begin()] << std::endl;
 
-		int i = 0;
-		while (true) {
-			auto it = std::find(nums.begin(), nums.end(), target);
-			if (it != nums.end()) {
-				nums.erase(it);
-				i++;
-			}
-			else {
-				break;
-			}
-		}
+    std::cout << "count of 100: " << std::count(scores.begin(), scores.end(), 100) << std::endl;
 
-		std::cout << "target count after erase: " << i << std::endl;
-		std::cout << "numbers left: ";
-		for (const auto& n : nums) {
-			std::cout << n << " ";
-		}
-		std::cout << std::endl;
+	std::cout << "Enter name to search: " << std::endl;
+    std::string search_name;
+    std::cin >> search_name;
+
+    auto it = std::find(names.begin(), names.end(), search_name);
+    if (it != names.end()) {
+        std::cout << "Found " << *it << " with score " << scores[it - names.begin()] << std::endl;
+    } else {
+        std::cout << "Name not found." << std::endl;
+    }
+
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
