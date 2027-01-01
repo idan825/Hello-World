@@ -3,34 +3,41 @@
 #include <algorithm>
 
 int main() {
-    std::vector<int> nums = { 5, 12, 7, 12, 20, 7, 12 };
+    std::vector<int> nums;
+		while (true) {
+			int num;
+			std::cout << "Enter a number (or 0 to stop): ";
+			std::cin >> num;
+			if (num == 0) {
+				break;
+			}
+			nums.push_back(num);
+		}   
 
-    auto it = std::find(nums.begin(), nums.end(), 12);
-    if (it != nums.end()) {
-        std::cout << "12 first appears at index " << it - nums.begin() << std::endl;
-    }
-    else {
-        std::cout << "12 not found" << std::endl;
-    }
+		std::cout << "Enter target number: ";
+		int target;
+		std::cin >> target;
 
-    std::cout << "count of 12: " << std::count(nums.begin(), nums.end(), 12) << std::endl;
+		std::cout << "target count: " << std::count(nums.begin(), nums.end(), target) << std::endl;
 
-    auto missing = std::find(nums.begin(), nums.end(), 99);
-    if (missing == nums.end()) {
-        std::cout << "99 not found" << std::endl;
-    }
+		int i = 0;
+		while (true) {
+			auto it = std::find(nums.begin(), nums.end(), target);
+			if (it != nums.end()) {
+				nums.erase(it);
+				i++;
+			}
+			else {
+				break;
+			}
+		}
 
-    
-    if (!nums.empty()) {
-        auto best = std::max_element(nums.begin(), nums.end());
-        auto worst = std::min_element(nums.begin(), nums.end());
-
-        std::cout << "max: " << *best
-            << " at index " << best - nums.begin() << std::endl;
-        std::cout << "min: " << *worst
-            << " at index " << worst - nums.begin() << std::endl;
-    }
-
+		std::cout << "target count after erase: " << i << std::endl;
+		std::cout << "numbers left: ";
+		for (const auto& n : nums) {
+			std::cout << n << " ";
+		}
+		std::cout << std::endl;
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
