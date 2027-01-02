@@ -1,49 +1,77 @@
 ﻿#include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
 
 int main()
 {
-    std::ofstream out("data.txt");   
+    std::ofstream out("score.txt");   
     if (!out) {
         std::cout << "文件打开失败！" << std::endl;
         return 1;
     }
     while (true) {
+		std::string name;
 		int score;
-		std::cout << "请输入成绩（输入-1结束）：";
-		std::cin >> score;
-		if (score == -1) {
+		std::cout << "请输入姓名（输入/end 结束）：";
+		std::cin >> name;
+		if (name == "/end") {
 			break;
 		}
+		std::cout << "请输入成绩：";
+		std::cin >> score;
+		out << name << " ";
         out << score << std::endl;
     }
     out.close();   
-    std::cout << "已写入 data.txt" << std::endl;
+    std::cout << "已写入 score.txt" << std::endl;
 
    
-    std::ifstream in("data.txt");   
+    std::ifstream in("score.txt");   
     if (!in) {
         std::cout << "文件打开失败！" << std::endl;
         return 1;
     }
-    
-    int score;
-	int sum = 0, count = 0;
+    std::map<std::string, int> scores;
+	std::string name;
+	int score;
+	int sum = 0;
+	int count = 0;
 	int max = -1;
-	while (in >> score) {
-		std::cout << "读取成绩：" << score << std::endl;
+    
+	while (in >> name >> score) {
+		scores[name] = score;
 		sum += score;
-        count++;
+		count++;
 		if (score > max) {
 			max = score;
 		}
 	}
+    
     in.close();
+	
 	if (count == 0) {
 		std::cout << "没有读取到成绩。" << std::endl;
 		return 1;
 	}
+
+	std::string n;
+	std::cout << "输入需要查询的姓名：";
+	std::cin >> n;
+	if (scores.count(n) > 0) {
+		std::cout << n << " 的成绩为：" << scores[n] << std::endl;
+	}
+	else {
+		std::cout << n << " 不在名单中。" << std::endl;
+	}
+	if (count > 0) {
+		std::cout << "所有成绩如下：" << std::endl;
+		for (const auto& p : scores) {
+			std::cout << p.first << ": " << p.second << std::endl;
+		}
+	}
+
+	
 	double average = static_cast<double>(sum) / count;
     std::cout << "最高成绩：" << max << std::endl;
     std::cout << "平均成绩：" << average << std::endl;
