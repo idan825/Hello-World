@@ -40,6 +40,10 @@ int main()
 		}
 	}
     in.close();
+	if (count == 0) {
+		std::cout << "没有读取到成绩。" << std::endl;
+		return 1;
+	}
 	double average = static_cast<double>(sum) / count;
     std::cout << "最高成绩：" << max << std::endl;
     std::cout << "平均成绩：" << average << std::endl;
