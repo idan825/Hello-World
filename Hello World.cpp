@@ -35,22 +35,26 @@ int main()
     std::map<std::string, int> scores;
 	std::string name;
 	int score;
-	int sum = 0;
-	int count = 0;
-	int max = -1;
+	
     
 	while (in >> name >> score) {
 		scores[name] = score;
-		sum += score;
-		count++;
-		if (score > max) {
-			max = score;
+	}
+	in.close();
+
+	int sum = 0;
+	int max = -1;
+	std::string maxName;
+	for (const auto& p : scores) {
+		sum += p.second;
+		if (p.second > max) {
+			max = p.second;
+			maxName = p.first;
 		}
 	}
-    
-    in.close();
+	double average = static_cast<double>(sum) / scores.size();
 	
-	if (count == 0) {
+	if (scores.empty()) {
 		std::cout << "没有读取到成绩。" << std::endl;
 		return 1;
 	}
@@ -64,17 +68,19 @@ int main()
 	else {
 		std::cout << n << " 不在名单中。" << std::endl;
 	}
-	if (count > 0) {
+	if (!scores.empty()) {
 		std::cout << "所有成绩如下：" << std::endl;
 		for (const auto& p : scores) {
 			std::cout << p.first << ": " << p.second << std::endl;
 		}
 	}
-
-	
-	double average = static_cast<double>(sum) / count;
-    std::cout << "最高成绩：" << max << std::endl;
-    std::cout << "平均成绩：" << average << std::endl;
+	for (const auto& p : scores) {
+		if (p.second == max) {
+			std::cout << "最高分：" << p.second << "，对应姓名：" << p.first << std::endl;
+		}
+	}
+		
+	std::cout << "平均成绩：" << average << std::endl;
     return 0;
 }
 // 运行程序: Ctrl + F5 或调试 >“开始执行(不调试)”菜单
