@@ -52,8 +52,7 @@ int main()
 			maxName = p.first;
 		}
 	}
-	double average = static_cast<double>(sum) / scores.size();
-	
+		
 	if (scores.empty()) {
 		std::cout << "没有读取到成绩。" << std::endl;
 		return 1;
@@ -79,7 +78,7 @@ int main()
 			std::cout << "最高分：" << p.second << "，对应姓名：" << p.first << std::endl;
 		}
 	}
-		
+	double average = static_cast<double>(sum) / scores.size();
 	std::cout << "平均成绩：" << average << std::endl;
     return 0;
 }
